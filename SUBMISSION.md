@@ -11,7 +11,7 @@ What to type into https://godotengine.org/asset-library/asset/submit. Checked ag
 | Version | 1.0.0 (matches `addons/mapstack_lite/plugin.cfg`) |
 | Repository host | GitHub, https://github.com/P51moustache/mapstack-lite |
 | Issues URL | https://github.com/P51moustache/mapstack-lite/issues |
-| Download commit | the full 40-character SHA of `main` after this change lands (`git rev-parse origin/main`), never a tag |
+| Download commit | `aef33e75eea6220810c809de06a7edd9a4167ed5` (main with MapStack Free 1.3.0 in `links.json`; never a tag. A later change to `addons/` needs a newer SHA) |
 | License | MIT (`LICENSE`, copyright 2026, matches the repo) |
 | Icon URL | https://raw.githubusercontent.com/P51moustache/mapstack-lite/main/icon.png (256x256 PNG, square) |
 | Preview 1 (video) | https://youtu.be/M5GOXx_ELGY |
@@ -33,8 +33,9 @@ Description (English, full sentences):
 - [x] `.gitignore` for Godot 4 (required by the rules).
 - [x] `.gitattributes` export-ignores everything but `addons/`, so the download is the plugin alone.
 - [x] No submodules.
-- [x] `links.json` `free_zip`: the release asset `free-1.2.2/mapstack-1.2.2-free-addon.zip` downloads and its
-      SHA-256 matches (`d19bb050…d930`).
+- [x] `links.json` `free_zip`: the release asset `free-1.3.0/mapstack-1.3.0-free-addon.zip` (itch's 1.3.0 build
+      2531120, 602 MB) downloads and its SHA-256 matches (`c586ff64…6a6f`). Lite's installer unpacks it headless
+      (Godot 4.7.2): 1494 files, `plugin.cfg` version 1.3.0, Free license.
 - [ ] Open the downloaded ZIP in a fresh Godot 4.4 project, turn the plugin on and press Install once, before
       submitting (the rules reject assets that do not work in the stated version).
 
