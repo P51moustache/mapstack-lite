@@ -5,6 +5,7 @@ rocks, grass and daylight. MapStack Lite is the small installer for it. It adds 
 into your project, turns it on, and shows what MapStack Pro adds.
 
 - Trailer: https://youtu.be/M5GOXx_ELGY
+- Live demo: https://zlce.io/
 - MapStack Free: https://thepixelgoblin.itch.io/mapstack
 - MapStack Pro: https://thepixelgoblin.itch.io/mapstack-pro
 
