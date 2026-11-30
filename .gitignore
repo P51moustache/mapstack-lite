@@ -1,0 +1,9 @@
+# Godot 4
+.godot/
+*.tmp
+*.translation
+/android/
+.import/
+export.cfg
+export_credentials.cfg
+.DS_Store
