@@ -1,5 +1,5 @@
 {
- "about": "Where MapStack Lite sends people. free_zip: a direct download of the MapStack Free zip and its SHA-256; while its url is empty, Install opens free_page instead.",
+ "about": "Where MapStack Lite sends people. free_zip: a direct download of the MapStack Free zip, its SHA-256 and the oldest Godot it runs on (min_godot); while its url is empty, Install opens free_page instead.",
  "free_page": "https://thepixelgoblin.itch.io/mapstack?utm_source=godot-assetlib&utm_medium=organic&utm_campaign=202612-assetlib",
  "pro_page": "https://thepixelgoblin.itch.io/mapstack-pro?utm_source=godot-assetlib&utm_medium=organic&utm_campaign=202612-assetlib",
  "trailer": "https://youtu.be/M5GOXx_ELGY",
@@ -7,6 +7,7 @@
  "free_zip": {
   "url": "https://github.com/P51moustache/mapstack-lite/releases/download/free-1.3.0/mapstack-1.3.0-free-addon.zip",
   "sha256": "c586ff647eb502050abab000f2766a3b5d8db3a380e951d71183377eeeaa6a6f",
-  "version": "1.3.0"
+  "version": "1.3.0",
+  "min_godot": "4.7"
  }
 }

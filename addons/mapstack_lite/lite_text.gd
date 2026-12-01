@@ -14,6 +14,7 @@ const CONFIRM_TAIL := "\n\nMapStack goes into addons/mapstack in this project. I
 const STATE_READY := "MapStack is installed and on. Open its dock to make your first landscape."
 const STATE_OFF := "MapStack is installed but turned off."
 const STATE_MISSING := "MapStack Free is not in this project yet."
+const STATE_OLD_GODOT := "MapStack Free %s needs Godot %s or newer, and this editor is Godot %s. Open this project in a newer Godot to install it."
 const STATE_BROWSER := "Download MapStack Free from its page, then unzip it into this project."
 const STATE_DOWNLOADING := "Downloading MapStack Free..."
 const STATE_CHECKING := "Checking the download..."
