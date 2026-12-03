@@ -15,7 +15,7 @@ into your project, turns it on, and shows what MapStack Pro adds.
 2. In the MapStack Lite dock, press **Install MapStack Free** (or **Get MapStack Free**, which opens its page).
 3. Open the MapStack dock, pick a landscape and press **Create landscape**.
 
-Needs Godot 4.4 or newer.
+Needs Godot 4.7 or newer.
 
 ## License
 

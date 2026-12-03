@@ -30,6 +30,18 @@ static func sha256_of(path: String) -> String:
 		hashing.update(file.get_buffer(CHUNK))
 	return hashing.finish().hex_encode()
 
+## True when the running Godot (`version`, shaped like Engine.get_version_info()) is `minimum` ("4.7") or newer.
+## An empty or unreadable `minimum` puts no limit on the version.
+static func godot_meets(minimum: String, version: Dictionary) -> bool:
+	var parts := minimum.split(".")
+	if minimum.strip_edges() == "" or not parts[0].is_valid_int():
+		return true
+	var need_major := parts[0].to_int()
+	var need_minor := parts[1].to_int() if parts.size() > 1 and parts[1].is_valid_int() else 0
+	var major := int(version.get("major", 0))
+	var minor := int(version.get("minor", 0))
+	return major > need_major or (major == need_major and minor >= need_minor)
+
 static func is_installed() -> bool:
 	return FileAccess.file_exists(PLUGIN_CFG)
 

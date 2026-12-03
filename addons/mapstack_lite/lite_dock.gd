@@ -31,6 +31,13 @@ func _zip() -> Dictionary:
 func _can_download() -> bool:
 	return str(_zip().get("url", "")) != "" and str(_zip().get("sha256", "")) != ""
 
+func _godot_fits() -> bool:
+	return Installer.godot_meets(str(_zip().get("min_godot", "")), Engine.get_version_info())
+
+func _godot_number() -> String:
+	var info := Engine.get_version_info()
+	return "%d.%d.%d" % [info.major, info.minor, info.patch]
+
 func _build() -> void:
 	var title := Label.new()
 	title.text = Text.TITLE
@@ -68,7 +75,10 @@ func _link_button(words: String, key: String) -> LinkButton:
 
 func _refresh(message: String = "") -> void:
 	_main.disabled = false
-	if Installer.is_installed():
+	if not _godot_fits():
+		_state.text = Text.STATE_OLD_GODOT % [str(_zip().get("version", "")), str(_zip().get("min_godot", "")), _godot_number()]
+		_main.visible = false
+	elif Installer.is_installed():
 		var on := EditorInterface.is_plugin_enabled(PLUGIN)
 		_state.text = Text.STATE_READY if on else Text.STATE_OFF
 		_main.text = Text.TURN_ON
@@ -81,6 +91,8 @@ func _refresh(message: String = "") -> void:
 		_state.text = message
 
 func _on_main() -> void:
+	if not _godot_fits():
+		return
 	if Installer.is_installed():
 		EditorInterface.set_plugin_enabled(PLUGIN, true)
 		_refresh()
