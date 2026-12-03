@@ -19,6 +19,9 @@ Needs Godot 4.4 or newer.
 
 ## License
 
-MapStack Lite (this repository) is MIT: see `LICENSE`. MapStack itself is a separate product with its own license,
-shown before it installs: MapStack Free is free for personal, non-commercial projects, and a game you sell needs
-MapStack Pro.
+MapStack Lite (the files in this repository) is MIT: see `LICENSE`.
+
+MapStack itself (MapStack Free and MapStack Pro), which MapStack Lite can download and install for you, is a separate
+product under its own license. You see that license before anything is installed, and it ships inside MapStack's
+folder as `addons/mapstack/LICENSE.txt`. MapStack Free is free for personal, non-commercial projects, and a game you
+sell needs MapStack Pro.
