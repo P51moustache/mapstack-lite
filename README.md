@@ -18,6 +18,13 @@ into your project, turns it on, and shows what MapStack Pro adds.
 
 Needs Godot 4.7 or newer.
 
+## Check it
+
+- `sh tools/store_zip.sh` builds the Asset Store upload, `upload/mapstack-lite-<version>.zip`, holding only
+  `addons/mapstack_lite/`.
+- `sh tools/install_check.sh [godot]` installs that zip into a fresh project and presses Install, headless, until
+  MapStack Free is on.
+
 ## License
 
 MapStack Lite (the files in this repository) is MIT: see `LICENSE`.
