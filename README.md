@@ -11,11 +11,19 @@ into your project, turns it on, and shows what MapStack Pro adds.
 
 ## Use it
 
-1. Install MapStack Lite from the Asset Library and turn it on (Project > Project Settings > Plugins).
+1. Install MapStack Lite from the Godot Asset Store (https://store.godotengine.org, or the Asset Store inside Godot
+   4.7) and turn it on (Project > Project Settings > Plugins).
 2. In the MapStack Lite dock, press **Install MapStack Free** (or **Get MapStack Free**, which opens its page).
 3. Open the MapStack dock, pick a landscape and press **Create landscape**.
 
 Needs Godot 4.7 or newer.
+
+## Check it
+
+- `sh tools/store_zip.sh` builds the Asset Store upload, `upload/mapstack-lite-<version>.zip`, holding only
+  `addons/mapstack_lite/`.
+- `sh tools/install_check.sh [godot]` installs that zip into a fresh project and presses Install, headless, until
+  MapStack Free is on.
 
 ## License
 

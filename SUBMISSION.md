@@ -1,48 +1,76 @@
-# Godot Asset Library submission sheet
+# Godot Asset Store submission sheet
 
-What to type into https://godotengine.org/asset-library/asset/submit. Checked against the Asset Library rules
-(docs.godotengine.org, "Submitting to the Asset Library") on 2026-11-30. Submitting is Zach's step.
+What to fill in at https://store.godotengine.org/asset/new/ (Godot 4.7 lists assets from the Asset Store; the old
+Asset Library goes read-only). Checked against https://store.godotengine.org/guidelines/ and /help/ on 2026-12-22;
+the form itself sits behind the Godot account sign-in, so the field names below come from those pages and from a live
+listing's page (Type, License, Source, tags, Version, Minimum Godot Version). Signing in, accepting the store's
+terms and submitting are Zach's steps.
+
+## Upload file
+
+`upload/mapstack-lite-1.1.0.zip` (built by `sh tools/store_zip.sh` from the committed files). Its root holds only
+`addons/mapstack_lite/` (7 files, no outer folder, no `.gitignore`, `.gitattributes`, `.github`, `.DS_Store` or
+`__MACOSX`), as the guidelines ask ("Plug-in assets must follow the addons/asset_name/ folder structure").
+
+## Fields
 
 | Field | Value |
 |---|---|
-| Asset name | MapStack Lite |
-| Category | Addons > 3D Tools |
-| Godot version | 4.7 (MapStack Free 1.3.0 needs it; resubmit once per newer engine version) |
-| Version | 1.0.0 (matches `addons/mapstack_lite/plugin.cfg`) |
-| Repository host | GitHub, https://github.com/P51moustache/mapstack-lite |
-| Issues URL | https://github.com/P51moustache/mapstack-lite/issues |
-| Download commit | `860dd3f43476fb370e4c0a96021694fe5a74098b` (main with MapStack Free 1.3.0 in `links.json` and the Godot 4.7 guard; never a tag. A later change to `addons/` needs a newer SHA) |
-| License | MIT (`LICENSE`, copyright 2026, matches the repo) |
-| Icon URL | https://raw.githubusercontent.com/P51moustache/mapstack-lite/main/icon.png (256x256 PNG, square) |
-| Preview 1 (video) | https://youtu.be/M5GOXx_ELGY |
-| Preview 2 (image) | https://raw.githubusercontent.com/P51moustache/mapstack-lite/main/previews/01-forest-meadow.jpg (1920x1080) |
-| Preview 3 (image) | https://raw.githubusercontent.com/P51moustache/mapstack-lite/main/previews/02-forest-edge.jpg (1920x1080) |
+| Name | MapStack Lite |
+| Type | Addon |
+| Version | 1.1.0 (matches `addons/mapstack_lite/plugin.cfg`) |
+| Minimum Godot version | 4.7 (MapStack Free 1.3.1 needs it; the dock says so and hides Install on an older editor) |
+| License | MIT (`LICENSE` and `addons/mapstack_lite/LICENSE`: MIT text, copyright 2026, holder named) |
+| Source | https://github.com/P51moustache/mapstack-lite |
+| Tags | 3D, Terrain, Landscape, Procedural Generation, Level Editor, Environment, Open World (none is the asset's name; no singular and plural of the same tag) |
+| Thumbnail (16:9) | `previews/01-forest-meadow.jpg`, 1920x1080, rendered by MapStack in Godot (a real render, no text on it) |
+| More pictures | `previews/02-forest-edge.jpg`, 1920x1080 |
+| Video | https://youtu.be/M5GOXx_ELGY (the trailer; the store takes YouTube or PeerTube links) |
+| Donate button | none |
 
-Description (English, full sentences):
+**Summary** (one line under the name):
+
+> One dock that installs MapStack Free: pick a landscape, press Create, and a whole 3D map appears in your scene.
+
+**Description** (English, full sentences; not just a link):
 
 > Pick a landscape, press Create, and a whole map appears in your Godot 3D view: terrain, ground, water, trees,
-> rocks, grass and daylight. MapStack Lite adds one dock that installs MapStack Free into your project, turns it on,
-> and shows what MapStack Pro adds. Needs Godot 4.7 or newer. MapStack Free is free for personal, non-commercial
-> projects; a game you sell needs MapStack Pro.
+> rocks, grass and daylight. Then you shape it from there.
+>
+> MapStack Lite adds one dock to the editor. Press Install MapStack Free and it downloads MapStack Free, checks the
+> download, puts it in addons/mapstack and turns it on. You see MapStack Free's license before anything is
+> installed. The dock also links to the trailer and shows what MapStack Pro adds.
+>
+> Needs Godot 4.7 or newer. MapStack Lite itself is MIT. MapStack Free is a separate download under its own license:
+> free for personal, non-commercial projects (learning, prototypes, game jams, hobby projects and free games). A game
+> you sell needs MapStack Pro.
 
-## Checks (2026-11-30)
+**AI disclosure** (the store asks what was made with AI when submitting; the same words as the MapStack Free itch
+page's "AI Disclosure", which reads "AI Assisted, Code, Graphics, Text"):
 
-- [x] Icon: square PNG, 256x256 (minimum 128x128), raw URL answers 200.
-- [x] Previews: both raw URLs answer 200; the trailer is a YouTube link.
-- [x] `LICENSE` holds the MIT text with year and holder; `addons/mapstack_lite/LICENSE` is the same.
-- [x] `.gitignore` for Godot 4 (required by the rules).
-- [x] `.gitattributes` export-ignores everything but `addons/`, so the download is the plugin alone.
-- [x] No submodules.
-- [x] `links.json` `free_zip`: the release asset `free-1.3.0/mapstack-1.3.0-free-addon.zip` (itch's 1.3.0 build
-      2531120, 602 MB) downloads and its SHA-256 matches (`c586ff64…6a6f`). Lite's installer unpacks it headless
-      (Godot 4.7.2): 1494 files, `plugin.cfg` version 1.3.0, Free license.
-- [x] Opened the download commit's ZIP (`git archive`, same export rules as GitHub's; only `addons/mapstack_lite/`)
-      in a fresh Godot 4.7.2 project (2026-11-30): Lite turned on, its dock's Install button and the license OK
-      pressed, MapStack Free 1.3.0 downloaded, checked, unpacked (1494 files) and turned on in 117 s, no errors.
-- [x] Godot older than 4.7: Free 1.3.0 does not compile there (4.4.1: 77 parse errors, 4.5.1: 14, 4.6: `plugin.gd`),
-      so the dock reads `min_godot` from `links.json`, names the versions and hides Install instead.
+> Some bundled textures were generated and edited for MapStack. AI assistance was also used for code and included
+> written guidance. Landscapes and screenshots are rendered by the plugin in Godot.
+
+## Checks (2026-12-22)
+
+- [x] `links.json` `free_zip`: the release asset `free-1.3.1/mapstack-1.3.1-free-addon.zip` (601,774,475 bytes,
+      SHA-256 `5f9efe29…a117ad`) is itch's live `free-addon` build 1.3.1 (#2728123, fetched with butler, 1496 files)
+      zipped with `addons/` at its root. The URL answers 200.
+- [x] `sh tools/install_check.sh` on the official Godot 4.7.2: a fresh, empty project with the upload zip unzipped
+      into it; Lite on, its dock showed Install MapStack Free, the driver pressed it and the license OK; MapStack
+      Free 1.3.1 downloaded, matched its SHA-256, unpacked and turned on 117 s after the editor opened, no script
+      errors in the log.
+- [x] `tests/test_free_installer.gd` passes on 4.7.2 (safe paths, zip refusals, hash, `godot_meets`).
+- [x] Upload zip: only `addons/mapstack_lite/`, the same files as the commit (`tools/store_zip.sh` refuses otherwise).
+- [x] Thumbnail and picture are 16:9 (1920x1080); icon 256x256 stays in the repo for GitHub.
 
 ## Note for review
 
-The rules say nothing about plugins that download a separate product. MapStack Lite is MIT and works on its own
-(the dock and installer); MapStack Free shows its own license before it installs.
+The guidelines say nothing about plugins that download a separate product. MapStack Lite is MIT and works on its
+own (the dock and installer); MapStack Free shows its own license before it installs.
+
+## For the next MapStack Free release
+
+Put the new Free zip on a `free-<version>` release here, point `links.json` at it (url, sha256, version), raise
+`plugin.cfg`'s version, commit, run `sh tools/store_zip.sh` and `sh tools/install_check.sh`, then upload the new zip
+as a new version on the store.
