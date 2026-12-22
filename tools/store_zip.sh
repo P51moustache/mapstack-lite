@@ -11,10 +11,13 @@ if [ -n "$(git status --porcelain -- addons/mapstack_lite)" ]; then
   echo "store_zip: commit addons/mapstack_lite first; the zip is built from the last commit" >&2
   exit 1
 fi
+# The last commit that changed the addon: the same addon always gives the same zip bytes (git archive stamps the
+# commit's id and time), so committing the zip itself or the docs does not change it.
+source_commit=$(git log -1 --format=%H -- addons/mapstack_lite)
 out="upload/mapstack-lite-$version.zip"
 mkdir -p upload
 rm -f "$out"
-git archive --format=zip -o "$out" HEAD addons/mapstack_lite
+git archive --format=zip -o "$out" "$source_commit" addons/mapstack_lite
 in_zip=$(unzip -Z1 "$out" | grep -v '/$' | sort)
 committed=$(git ls-files addons/mapstack_lite | sort)
 if [ "$in_zip" != "$committed" ]; then
@@ -26,4 +29,4 @@ if [ -n "$outside" ]; then
   echo "store_zip: $out holds files outside addons/mapstack_lite/: $outside" >&2
   exit 1
 fi
-echo "store_zip: $out ($(echo "$in_zip" | wc -l | tr -d ' ') files, all under addons/mapstack_lite/)"
+echo "store_zip: $out ($(echo "$in_zip" | wc -l | tr -d ' ') files, all under addons/mapstack_lite/, from commit $source_commit)"
